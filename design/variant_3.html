@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ember - Night Phase: Forest Silence</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Fraunces:opsz,wght,SOFT@9..144,300,100;9..144,400,100;9..144,600,100&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "forest-deep": "#0c1f17", // Deep evergreen
+                        "forest-dark": "#132a21", // Slightly lighter deep green
+                        "sage-muted": "#8ca395", // Muted sage text/accents
+                        "sage-soft": "#5e7a68", // Button background
+                        "sage-light": "#d1e0d6", // Light text
+                        "earth": "#3e3632", // Deep brown earth tone
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "serif": ["Fraunces", "serif"], // Rounded, friendly serif similar to Souvenir/Cooper
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                    backgroundImage: {
+                        'organic-noise': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.08%22/%3E%3C/svg%3E')",
+                    }
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2c443b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3e5c50;
+        }textarea::-webkit-scrollbar {
+            display: none;
+        }
+        textarea {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .soft-shadow {
+            box-shadow: 0 4px 20px -2px rgba(12, 31, 23, 0.5);
+        }@keyframes gentle-breath {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.05); opacity: 0.5; }
+        }
+        .breath-orb {
+            animation: gentle-breath 8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-forest-deep text-sage-light font-display min-h-screen flex flex-col overflow-hidden relative selection:bg-sage-soft selection:text-white">
+<div class="fixed inset-0 pointer-events-none opacity-40 z-0 bg-organic-noise mix-blend-overlay"></div>
+<div class="fixed inset-0 bg-gradient-to-b from-forest-deep via-forest-deep to-[#06120d] z-0 pointer-events-none"></div>
+<div class="relative z-10 flex flex-col h-screen w-full">
+<header class="flex items-center justify-between px-8 py-6 w-full z-20">
+<div class="flex items-center gap-3 group cursor-pointer opacity-80 hover:opacity-100 transition-opacity">
+<div class="size-8 text-sage-muted transition-transform duration-500 group-hover:scale-110">
+<svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-sage-light text-xl font-bold tracking-tight">Ember</h2>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-sage-muted text-sm font-medium tracking-wide hidden sm:block opacity-70">Forest Silence</span>
+<div class="flex items-center justify-center h-9 px-4 rounded-full bg-forest-dark border border-sage-soft/30 text-sage-muted text-xs font-bold uppercase tracking-wider">
+<span class="w-2 h-2 rounded-full bg-sage-soft mr-2 animate-pulse"></span>
+                    Night Phase
+                </div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center w-full max-w-3xl mx-auto px-6 relative">
+<div class="text-center mb-8 sm:mb-12 opacity-90">
+<h1 class="text-3xl sm:text-4xl font-serif font-variation-settings-soft text-sage-light mb-2 tracking-wide">Stillness</h1>
+<p class="text-sage-muted font-display text-base tracking-wide opacity-70">Breathe deep. Let the thoughts settle like leaves.</p>
+</div>
+<div class="w-full relative group">
+<div class="relative w-full">
+<label class="sr-only" for="night-note">Night Note</label>
+<textarea autofocus="" class="w-full bg-transparent border-none p-0 text-2xl sm:text-3xl text-sage-light placeholder:text-sage-muted/40 font-serif leading-relaxed resize-none focus:ring-0 text-center selection:bg-sage-soft/40 min-h-[30vh] focus:outline-none transition-all duration-300 font-variation-settings-soft" id="night-note" placeholder="What grows in the quiet?"></textarea>
+</div>
+</div>
+<div class="mt-16 flex flex-col items-center justify-center gap-8 z-20 pb-12">
+<button class="group relative flex items-center justify-center w-20 h-20 bg-sage-soft hover:bg-[#6b8c77] rounded-full soft-shadow transition-all duration-500 transform hover:scale-105 active:scale-95">
+<div class="absolute inset-0 rounded-full border border-sage-light/20 group-hover:scale-110 transition-transform duration-700 opacity-0 group-hover:opacity-100"></div>
+<span class="material-symbols-outlined text-forest-deep text-3xl transition-transform group-hover:rotate-12">spa</span>
+</button>
+<div class="flex flex-col items-center gap-1">
+<span class="font-display font-semibold text-sm tracking-widest text-sage-light uppercase">Hold Until Morning</span>
+<p class="text-xs text-sage-muted/60 font-medium tracking-wide">
+                        Planted securely â¢ Will bloom at sunrise
+                    </p>
+</div>
+</div>
+</main>
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-sage-soft/10 rounded-full blur-[100px] pointer-events-none breath-orb"></div>
+<div class="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[200px] bg-forest-dark rounded-full blur-[80px] pointer-events-none opacity-40"></div>
+</div>
+
+</body></html>

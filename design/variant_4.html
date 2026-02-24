@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ember - Night Phase: Minimalist Alabaster</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "alabaster": "#fdfbf7", // Warm off-white
+                        "mist": "#f4f1ea", // Slightly darker off-white for subtle variation
+                        "stone": "#d6d3cd", // Very light grey for text
+                        "ghost": "#e8e5e0", // For borders/subtle elements
+                        "faint": "#b0aca5", // Barely visible text
+                        "primary-faint": "rgba(236, 73, 19, 0.1)", // Very faint orange
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"], // Hairline-friendly serif
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(200, 190, 180, 0.25)',
+                        'inner-light': 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.01)',
+                    },
+                    backgroundImage: {
+                        'grain': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.03%22/%3E%3C/svg%3E')",
+                    }
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e8e5e0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d6d3cd;
+        }
+        textarea::-webkit-scrollbar {
+            display: none;
+        }
+        textarea {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }@keyframes breathe {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        .breathing-text {
+            animation: breathe 8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-alabaster font-display text-stone min-h-screen flex flex-col overflow-hidden relative selection:bg-stone/20 selection:text-stone-500">
+<div class="fixed inset-0 pointer-events-none opacity-40 z-0 bg-grain mix-blend-multiply"></div>
+<div class="relative z-10 flex flex-col h-screen w-full">
+<header class="flex items-center justify-between px-8 py-8 w-full z-20 opacity-60 hover:opacity-100 transition-opacity duration-700">
+<div class="flex items-center gap-3 group cursor-pointer">
+<div class="size-6 text-stone transition-transform duration-700 group-hover:rotate-180 opacity-50">
+<svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-stone font-light text-sm tracking-[0.2em] uppercase">Ember</h2>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-stone/60 text-xs font-light tracking-widest hidden sm:block">2:47 AM</span>
+<div class="flex items-center justify-center h-8 px-4 rounded-full bg-white/50 border border-stone/20 text-stone/80 text-[10px] font-medium uppercase tracking-widest backdrop-blur-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-stone/40 mr-2 animate-pulse"></span>
+                    Alabaster
+                </div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center w-full max-w-3xl mx-auto px-6 relative">
+<div class="text-center mb-16 opacity-40 hover:opacity-70 transition-opacity duration-1000">
+<h1 class="text-4xl sm:text-6xl font-thin tracking-tight text-stone font-serif mb-2">The Emptying</h1>
+<p class="text-stone/60 font-serif italic text-lg tracking-wide">Let the light absorb the weight.</p>
+</div>
+<div class="w-full relative group">
+<div class="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-stone/20 to-transparent opacity-0 transition-opacity duration-1000 group-hover:opacity-100"></div>
+<div class="absolute left-0 right-0 bottom-0 h-px bg-gradient-to-r from-transparent via-stone/20 to-transparent opacity-0 transition-opacity duration-1000 group-hover:opacity-100"></div>
+<div class="relative w-full py-8">
+<label class="sr-only" for="night-note">Night Note</label>
+<textarea autofocus="" class="w-full bg-transparent border-none p-0 text-3xl sm:text-4xl md:text-5xl text-stone/80 placeholder:text-stone/30 font-serif font-light leading-relaxed resize-none focus:ring-0 text-center min-h-[30vh] focus:outline-none transition-all duration-700 breathing-text" id="night-note" placeholder="Pour it out..."></textarea>
+</div>
+</div>
+<div class="mt-16 flex flex-col items-center justify-center gap-8 z-20 pb-12">
+<button class="group relative flex items-center justify-center px-10 py-5 bg-alabaster rounded-full shadow-soft hover:shadow-lg transition-all duration-700 transform hover:-translate-y-0.5 border border-white">
+<span class="absolute inset-0 rounded-full bg-gradient-to-b from-white to-transparent opacity-50"></span>
+<div class="flex items-center gap-3 relative z-10 opacity-40 group-hover:opacity-80 transition-opacity duration-500">
+<span class="material-symbols-outlined text-stone font-thin text-[18px]">light_mode</span>
+<span class="font-display font-light text-xs tracking-[0.25em] text-stone uppercase">Hold Until Morning</span>
+</div>
+</button>
+<p class="text-[10px] text-stone/40 font-medium tracking-[0.15em] uppercase opacity-50">
+                    Will vanish into light at sunrise
+                </p>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-white via-alabaster to-transparent pointer-events-none opacity-80"></div>
+<div class="fixed top-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-mist rounded-full blur-[160px] pointer-events-none opacity-40"></div>
+</div>
+
+</body></html>
